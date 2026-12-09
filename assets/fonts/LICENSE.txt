@@ -1,7 +1,10 @@
-Self-hosted font files derived from Google Fonts:
+Self-hosted font files:
 
-- Instrument Serif — SIL Open Font License 1.1
-- Inter — SIL Open Font License 1.1
+- Barlow and Barlow Condensed — SIL Open Font License 1.1
 - Material Symbols Rounded — Apache License 2.0
+
+Barlow is served to the page. Material Symbols Rounded stays in the repository
+only as the source for the SVG sprite built by scripts/build-icons.py. The
+full font file is not published.
 
 Source: https://fonts.google.com/

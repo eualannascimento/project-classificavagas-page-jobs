@@ -4,12 +4,15 @@ Agregador estático de vagas de emprego no Brasil.
 
 ## Estrutura
 
-- `index.html`: shell da aplicação
+- `index.html`: entrada. A home é a central de ferramentas; `#vagas` abre o catálogo
 - `termos.html` / `privacidade.html`: termos de uso e política LGPD
-- `assets/js/scripts.js`: lógica (filtros, busca, UI)
+- `404.html`: página de endereço inexistente
+- `assets/js/scripts.js`: lista, filtros, busca e link compartilhável
 - `assets/js/jobs-worker.js`: parse do JSON em Web Worker
-- `assets/data/json/open_jobs.json`: catálogo completo (formato fixo, atualizado externamente)
-- `assets/data/json/open_jobs.json.gz`: mesma carga compactada para download
+- `assets/js/product-hub.js`: escolhe home ou vagas antes da primeira pintura
+- `assets/data/json/catalog.json`: catálogo que o navegador baixa (colunar, só os campos usados)
+- `assets/data/json/open_jobs.json`: catálogo completo em objetos; fonte do build e reserva se o colunar falhar
+- `scripts/build-columnar.py`: gera `catalog.json` e `catalog.json.gz`
 - `scripts/build-recent.py`: gera `recent_jobs.json` (últimos 14 dias)
 
 ## Deploy
@@ -46,7 +49,9 @@ npm ci && npm run lint && npm run test:e2e
 
 ## Payload
 
-O catálogo completo tem dezenas de milhares de vagas (~37 MB JSON, ~2 MB gzip). O cliente tenta `.json.gz` primeiro e faz fallback para `.json`.
+O navegador pede `catalog.json.gz` e, se isso falhar, `catalog.json`. Se o colunar não existir, usa `open_jobs.json`, também tentando `.gz` antes. Enquanto o arquivo grande baixa, `recent_jobs.json` mostra as vagas dos últimos 14 dias.
+
+O colunar existe porque o JSON de objetos passa de 100 MB e estoura a memória do celular. O nome de cada campo aparece uma vez, no cabeçalho.
 
 ## Licença
 

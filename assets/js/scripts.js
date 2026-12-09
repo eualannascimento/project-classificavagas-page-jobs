@@ -785,10 +785,10 @@
         dark: 'Escuro',
         black: 'Preto'
     };
-    const THEME_META_COLORS = {
-        'light': '#f9f9ff',
-        'dark': '#1b1d23',
-        'black': '#000000'
+    const THEME_META_COLORS = window.cvThemeInit?.THEME_META || {
+        light: '#f2f2f3',
+        dark: '#05070b',
+        black: '#000000'
     };
 
     const preferencesManager = {
@@ -806,8 +806,9 @@
         },
 
         getDefaultSort() {
-            return this.hasVisitedBefore()
-                ? (localStorage.getItem(this.SORT_KEY) || this.DEFAULT_SORT)
+            const salvo = this.hasVisitedBefore() ? localStorage.getItem(this.SORT_KEY) : null;
+            return CONFIG.SORT_OPTIONS.some((option) => option.key === salvo)
+                ? salvo
                 : this.DEFAULT_SORT;
         },
 
@@ -834,11 +835,11 @@
         _initialized: false,
 
         init() {
+            // A mesma regra de theme-init.js, que já pintou o tema antes da
+            // primeira tela. Exigir cv_has_visited aqui apagava o tema escolhido
+            // na página legal e trocava a cor no meio do carregamento.
             const saved = localStorage.getItem('cv_theme');
-            let theme = 'light';
-            if (preferencesManager.hasVisitedBefore() && saved && THEMES.includes(saved)) {
-                theme = saved;
-            }
+            const theme = saved && THEMES.includes(saved) ? saved : 'light';
             this.apply(theme, { silent: true, persist: false });
             this._initialized = true;
 
@@ -853,7 +854,10 @@
 
             const meta = document.querySelector('meta[name="theme-color"]');
             if (meta) {
-                meta.content = THEME_META_COLORS[theme] || THEME_META_COLORS['light'];
+                // A home fica clara mesmo com o tema escuro guardado para as vagas.
+                const naHome = document.documentElement.dataset.route === 'home';
+                const corDoTema = naHome ? 'light' : theme;
+                meta.content = THEME_META_COLORS[corDoTema] || THEME_META_COLORS.light;
             }
 
             // Sync tweaks panel buttons
@@ -906,6 +910,7 @@
 
     const densityManager = {
         apply(density) {
+            if (!DENSITIES.includes(density)) density = 'compact';
             document.documentElement.setAttribute('data-density', density);
             localStorage.setItem('cv_density', density);
             const group = document.querySelector('#tweaksDensity');
@@ -1307,7 +1312,11 @@
         },
 
         buildURL() {
-            const url = new URL(window.location.href.split('?')[0]);
+            // split('?')[0] cortava também o #vagas quando a URL já tinha
+            // consulta. O próximo acesso caía na home se não houvesse `q`.
+            const url = new URL(window.location.href);
+            url.hash = 'vagas';
+            url.search = '';
 
             if (state.searchQuery) {
                 url.searchParams.set('q', state.searchQuery);
@@ -1384,8 +1393,11 @@
                 state.showOnlyVisited = true;
             }
             if (params.has('sort')) {
-                state.sortBy = params.get('sort');
-                preferencesManager.saveSort(state.sortBy);
+                const sort = params.get('sort');
+                if (CONFIG.SORT_OPTIONS.some((option) => option.key === sort)) {
+                    state.sortBy = sort;
+                    preferencesManager.saveSort(sort);
+                }
             }
             if (params.has('escopo')) {
                 const escopo = params.get('escopo');
@@ -1395,12 +1407,16 @@
                 }
             }
 
+            const filtrosPermitidos = new Set(CONFIG.FILTER_CATEGORIES.map((categoria) => categoria.key));
             params.forEach((value, key) => {
-                if (key.startsWith('f_')) {
-                    const filterKey = key.replace('f_', '');
-                    state.selectedFilters[filterKey] = value.split('|');
-                }
+                if (!key.startsWith('f_')) return;
+                const filterKey = key.slice(2);
+                if (!filtrosPermitidos.has(filterKey)) return;
+                const values = value.split('|').map((item) => item.trim()).filter(Boolean);
+                if (values.length) state.selectedFilters[filterKey] = values;
             });
+
+            sortManager.updateLabel();
 
             if (state.showOnlyVisited) {
                 const visitedBtn = document.getElementById('visitedToggle');

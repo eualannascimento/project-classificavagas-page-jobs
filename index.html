@@ -9,28 +9,29 @@
     <meta name="theme-color" content="#f2f2f3">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="description" content="ClassificaVagas — ferramentas gratuitas para organizar a busca por emprego, encontrar vagas e criar seu currículo.">
+    <meta name="description" content="Encontre vagas abertas no Brasil e crie seu currículo. Gratuito, sem cadastro.">
     <link rel="canonical" href="https://classificavagas.com/">
-    <meta property="og:title" content="ClassificaVagas — ferramentas para a sua carreira">
-    <meta property="og:description" content="Encontre vagas e crie seu currículo gratuitamente, sem cadastro.">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:title" content="ClassificaVagas — vagas de emprego e currículo">
+    <meta property="og:description" content="Encontre vagas abertas no Brasil e crie seu currículo. Gratuito, sem cadastro.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://classificavagas.com/">
     <meta property="og:image" content="https://classificavagas.com/assets/images/og-image.png">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="classificavagas.com - agregador de vagas no Brasil">
+    <meta property="og:image:alt" content="classificavagas.com — vagas de emprego e currículo">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="classificavagas.com — Vagas de Emprego no Brasil">
-    <meta name="twitter:description" content="Agregador independente de vagas de emprego no Brasil. Busque, filtre e compartilhe sua busca.">
+    <meta name="twitter:title" content="ClassificaVagas — vagas de emprego e currículo">
+    <meta name="twitter:description" content="Encontre vagas abertas no Brasil e crie seu currículo. Gratuito, sem cadastro.">
     <meta name="twitter:image" content="https://classificavagas.com/assets/images/og-image.png">
-    <title>classificavagas.com — Vagas de Emprego no Brasil</title>
+    <title>ClassificaVagas — vagas de emprego e currículo</title>
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
         "@type": "WebSite",
         "name": "classificavagas.com",
         "url": "https://classificavagas.com/",
-        "description": "Agregador independente de vagas de emprego no Brasil.",
+        "description": "Encontre vagas abertas no Brasil e crie seu currículo. Gratuito, sem cadastro.",
         "inLanguage": "pt-BR",
         "potentialAction": {
             "@type": "SearchAction",
@@ -178,12 +179,12 @@
                     </div>
                 </div>
                 <div class="top-app-bar-actions">
-                    <nav class="top-product-tabs" role="tablist" aria-label="Ferramentas ClassificaVagas">
-                        <a href="#vagas" class="top-product-tab active" id="tabVagas" role="tab" aria-selected="true" aria-current="page" title="Você está no Catálogo de Vagas">
+                    <nav class="top-product-tabs" aria-label="Ferramentas ClassificaVagas">
+                        <a href="#vagas" class="top-product-tab active" id="tabVagas" aria-current="page" title="Você está no Catálogo de Vagas">
                             <svg class="material-symbols-rounded" aria-hidden="true" focusable="false"><use href="#i-work"></use></svg>
                             <span>Vagas</span>
                         </a>
-                        <a href="resume/" class="top-product-tab" id="tabResume" role="tab" aria-selected="false" title="Criar ou editar seu currículo em PDF">
+                        <a href="resume/" class="top-product-tab" id="tabResume" title="Criar ou editar seu currículo em PDF">
                             <svg class="material-symbols-rounded" aria-hidden="true" focusable="false"><use href="#i-edit"></use></svg>
                             <span>Currículo</span>
                         </a>
@@ -192,7 +193,7 @@
                         <button type="button" class="icon-btn" id="shortcutsHintBtn" aria-label="Atalhos de teclado" aria-expanded="false" aria-controls="shortcutsHintPopover">
                             <svg class="material-symbols-rounded" aria-hidden="true" focusable="false"><use href="#i-keyboard"></use></svg>
                         </button>
-                        <div id="shortcutsHintPopover" class="shortcuts-hint-popover hidden" role="dialog" aria-modal="true" aria-label="Atalhos de teclado" tabindex="-1">
+                        <div id="shortcutsHintPopover" class="shortcuts-hint-popover hidden" role="dialog" aria-label="Atalhos de teclado" tabindex="-1">
                             <ul class="shortcuts-list">
                                 <li><kbd>/</kbd><span>Focar a busca</span></li>
                                 <li><kbd>f</kbd><span>Abrir filtros</span></li>
@@ -223,6 +224,7 @@
             <div class="search-bar" id="searchBar">
                 <label class="search-bar-field" for="searchInput">
                     <svg class="material-symbols-rounded search-icon" aria-hidden="true" focusable="false"><use href="#i-search"></use></svg>
+                    <span class="visually-hidden">Buscar vagas, empresas ou cargos</span>
                     <input
                         type="text"
                         id="searchInput"

@@ -35,7 +35,7 @@ body.hub-active {
     --bg-sunk: #e9e9ea;
     --ink: #1d1f20;
     --ink-2: #5d5d60;
-    --ink-3: #7a7a7d;
+    --ink-3: #676769;
     --accent: #5980a6;
     --accent-soft: #eef6ff;
     --accent-ink: #416180;
@@ -97,7 +97,7 @@ body.hub-active {
 }
 
 .hub-brand small {
-    color: color-mix(in srgb, var(--ink) 50%, transparent);
+    color: var(--ink-3);
     font-family: var(--font-sans);
     font-size: 11px;
     font-weight: 400;
@@ -198,7 +198,7 @@ body.hub-active {
 .blueprint-corner.br { inset: auto -3px -3px auto; }
 
 .product-kicker {
-    color: color-mix(in srgb, var(--ink) 55%, transparent);
+    color: var(--ink-3);
     font-family: var(--font-sans);
     font-size: 12px;
     font-weight: 600;
@@ -250,14 +250,14 @@ body.hub-active {
 }
 
 .hub-button-primary {
-    background: var(--accent);
-    border-color: var(--accent);
+    background: var(--accent-ink);
+    border-color: var(--accent-ink);
     color: #fff;
 }
 
 .hub-button-primary:hover {
-    background: var(--accent-ink);
-    border-color: var(--accent-ink);
+    background: color-mix(in srgb, var(--accent-ink) 78%, #000);
+    border-color: color-mix(in srgb, var(--accent-ink) 78%, #000);
     color: #fff;
 }
 
@@ -579,7 +579,7 @@ body.hub-active {
 }
 
 .brand-by {
-    color: color-mix(in srgb, var(--ink) 50%, transparent);
+    color: var(--ink-3);
     font-family: var(--font-sans);
     font-size: 11px;
     font-weight: 400;
@@ -596,6 +596,10 @@ body.hub-active {
     letter-spacing: 0.04em;
     line-height: 1.25;
     text-transform: uppercase;
+}
+
+.job-count {
+    color: var(--accent-ink);
 }
 
 .icon-btn,

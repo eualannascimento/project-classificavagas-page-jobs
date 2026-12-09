@@ -8,7 +8,8 @@
     --bg-sunk:      #e9e9ea;
     --ink:          #1d1f20;
     --ink-2:        #5d5d60;
-    --ink-3:        #7a7a7d;
+    /* 4,6:1 sobre o cartão afundado (#e9e9ea), o fundo mais escuro do tema claro. */
+    --ink-3:        #676769;
     --accent:       #5980a6;
     --accent-soft:  #eef6ff;
     --accent-ink:   #416180;
@@ -51,7 +52,8 @@
     --bg-sunk:      oklch(0.10 0.010 260);
     --ink:          oklch(0.94 0.006 260);
     --ink-2:        oklch(0.76 0.010 260);
-    --ink-3:        oklch(0.58 0.008 260);
+    /* 4,6:1 sobre o cartão elevado, onde ficam local e data. */
+    --ink-3:        oklch(0.66 0.008 260);
     --accent:       oklch(0.74 0.11 245);
     --accent-soft:  oklch(0.20 0.045 245);
     --accent-ink:   oklch(0.92 0.05 245);
@@ -69,7 +71,7 @@
     --bg-sunk:      oklch(0.06 0.004 280);
     --ink:          oklch(0.96 0.004 80);
     --ink-2:        oklch(0.75 0.008 80);
-    --ink-3:        oklch(0.56 0.006 80);
+    --ink-3:        oklch(0.64 0.006 80);
     --accent:       oklch(0.74 0.15 290);
     --accent-soft:  oklch(0.16 0.06 290);
     --accent-ink:   oklch(0.92 0.08 290);
@@ -96,14 +98,6 @@
     color: var(--accent);
     font-style: normal;
 }
-
-/* Font variants */
-[data-font="newsreader"]   { --font-serif: 'Newsreader', Georgia, serif; }
-[data-font="eb_garamond"]  { --font-serif: 'EB Garamond', Georgia, serif; }
-[data-font="dm_serif"]     { --font-serif: 'DM Serif Display', Georgia, serif; }
-[data-font="bricolage"]    { --font-serif: 'Bricolage Grotesque', system-ui, sans-serif; }
-[data-font="inter"]        { --font-serif: 'Inter', system-ui, sans-serif; }
-[data-font="mono"]         { --font-serif: 'Fira Code', ui-monospace, monospace; }
 
 /* Density variants */
 [data-density="regular"] {
@@ -317,7 +311,6 @@ input { font: inherit; border: none; outline: none; background: none; color: inh
 .job-location-empty,
 .job-list-location-empty {
     color: var(--ink-3);
-    opacity: 0.55;
     font-style: italic;
 }
 
@@ -3193,9 +3186,15 @@ body.legal-panel-open {
 
 html[data-route="home"] .app-skip-link,
 html[data-route="vagas"] .hub-skip-link { display: none; }
+/* data-route é definido no <head>, antes do corpo. Esconder por ele evita
+   pintar a home e a lista juntas até o DOMContentLoaded. */
+html[data-route="home"] #app,
+html[data-route="home"] #splash,
+html[data-route="home"] #privacyNotice,
 body.hub-active #app,
 body.hub-active #splash,
 body.hub-active #privacyNotice { display: none !important; }
+html[data-route="vagas"] #productHub { display: none !important; }
 
 /* The app keeps every current interaction, but adopts the same compact, technical system. */
 .top-app-bar { border-bottom-color: var(--rule); background: color-mix(in srgb, var(--bg) 92%, transparent); }
@@ -3958,8 +3957,8 @@ body.chrome-scrolled .app-chrome {
     text-transform: none;
     border-radius: 0;
 }
-.hub-button-primary { background: var(--accent); border-color: var(--accent); }
-.hub-button-primary:hover { background: var(--accent-ink); border-color: var(--accent-ink); }
+.hub-button-primary { background: var(--accent-ink); border-color: var(--accent-ink); color: #fff; }
+.hub-button-primary:hover { background: color-mix(in srgb, var(--accent-ink) 78%, #000); border-color: color-mix(in srgb, var(--accent-ink) 78%, #000); color: #fff; }
 .hub-button-secondary { background: var(--bg-sunk); color: color-mix(in srgb, var(--ink) 55%, transparent); border-color: var(--rule); }
 .hub-button-disabled { cursor: default; opacity: .78; }
 .hub-footer {
@@ -4107,5 +4106,15 @@ body.chrome-scrolled .app-chrome {
     .scope-option {
         padding: 8px 14px;
         font-size: 0.8125rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
     }
 }

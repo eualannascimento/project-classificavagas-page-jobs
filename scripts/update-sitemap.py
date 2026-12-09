@@ -45,6 +45,9 @@ def find_unlisted_pages() -> list[str]:
             continue
         if any(part.startswith(".") for part in rel.parts[:-1]):
             continue
+        # 404.html é a página de erro do GitHub Pages. Ela não entra no sitemap.
+        if str(rel) == "404.html":
+            continue
         if str(rel) not in listed:
             unlisted.append(str(rel))
 
