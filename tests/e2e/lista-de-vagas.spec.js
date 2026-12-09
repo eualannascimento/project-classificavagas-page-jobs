@@ -17,8 +17,7 @@ async function abrirVagas(page) {
     // `escopo=all` porque o seletor de abrangencia abre no Brasil, e estes
     // testes medem o catalogo inteiro. Sem isso a espera por mais de 50.000
     // passaria a depender de quantas vagas o Brasil tem no dia.
-    await page.goto('/?escopo=all');
-    await page.getByRole('link', { name: /Ver vagas/i }).click();
+    await page.goto('/?escopo=all#vagas');
     await expect(page.locator('#splash')).toBeHidden({ timeout: 90000 });
     await expect(page.locator('.job-card').first()).toBeVisible({ timeout: 30000 });
     // O aviso de privacidade cobre a barra inferior e atrapalha cliques.

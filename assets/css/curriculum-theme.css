@@ -35,7 +35,7 @@ body.hub-active {
     --bg-sunk: #e9e9ea;
     --ink: #1d1f20;
     --ink-2: #5d5d60;
-    --ink-3: #7a7a7d;
+    --ink-3: #676769;
     --accent: #5980a6;
     --accent-soft: #eef6ff;
     --accent-ink: #416180;
@@ -97,9 +97,9 @@ body.hub-active {
 }
 
 .hub-brand small {
-    color: color-mix(in srgb, var(--ink) 50%, transparent);
+    color: var(--ink-3);
     font-family: var(--font-sans);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 400;
     letter-spacing: 0.12em;
     line-height: 1.2;
@@ -198,7 +198,7 @@ body.hub-active {
 .blueprint-corner.br { inset: auto -3px -3px auto; }
 
 .product-kicker {
-    color: color-mix(in srgb, var(--ink) 55%, transparent);
+    color: var(--ink-3);
     font-family: var(--font-sans);
     font-size: 12px;
     font-weight: 600;
@@ -250,14 +250,14 @@ body.hub-active {
 }
 
 .hub-button-primary {
-    background: var(--accent);
-    border-color: var(--accent);
+    background: var(--accent-ink);
+    border-color: var(--accent-ink);
     color: #fff;
 }
 
 .hub-button-primary:hover {
-    background: var(--accent-ink);
-    border-color: var(--accent-ink);
+    background: color-mix(in srgb, var(--accent-ink) 78%, #000);
+    border-color: color-mix(in srgb, var(--accent-ink) 78%, #000);
     color: #fff;
 }
 
@@ -401,7 +401,7 @@ body.hub-active {
 
 .hub-footer {
     display: flex;
-    justify-content: flex-end;
+    justify-content: flex-start;
     margin: 8px 0 0;
     padding: 0;
     border: 0;
@@ -487,7 +487,7 @@ body.hub-active {
     background: var(--bg-sunk);
     padding: 3px;
     border: 1px solid var(--rule);
-    border-radius: var(--radius-pill);
+    border-radius: 0;
     margin-right: 6px;
 }
 
@@ -502,9 +502,9 @@ body.hub-active {
     letter-spacing: 0.02em;
     color: var(--ink-2);
     text-decoration: none;
-    border-radius: var(--radius-pill);
-    transition: all 0.15s ease;
-    min-height: 30px;
+    border-radius: 0;
+    transition: background 0.15s ease, color 0.15s ease;
+    min-height: 36px;
 }
 
 .top-product-tab:hover {
@@ -513,9 +513,9 @@ body.hub-active {
 }
 
 .top-product-tab.active {
-    color: #ffffff;
-    background: var(--accent);
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.15);
+    color: #fff;
+    background: var(--accent-ink);
+    box-shadow: none;
 }
 
 .top-product-tab svg {
@@ -538,8 +538,8 @@ body.hub-active {
 }
 
 @media (max-width: 400px) {
-    .top-product-tabs {
-        display: none;
+    .top-product-tab {
+        padding: 4px 6px;
     }
 }
 
@@ -579,9 +579,9 @@ body.hub-active {
 }
 
 .brand-by {
-    color: color-mix(in srgb, var(--ink) 50%, transparent);
+    color: var(--ink-3);
     font-family: var(--font-sans);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 400;
     letter-spacing: 0.12em;
     line-height: 1.2;
@@ -591,11 +591,15 @@ body.hub-active {
 .job-count,
 .brand-update {
     font-family: var(--font-sans);
-    font-size: 11px;
+    font-size: 12px;
     font-weight: 400;
     letter-spacing: 0.04em;
     line-height: 1.25;
     text-transform: uppercase;
+}
+
+.job-count {
+    color: var(--accent-ink);
 }
 
 .icon-btn,
@@ -1097,4 +1101,69 @@ body.legal-page .masthead-inner {
     .hub-products { grid-template-columns: 1fr; }
     .product-card,
     .product-card-featured { min-height: 184px; }
+}
+
+/* No celular a faixa de filtros cortava a palavra no meio e a barra de
+   rolagem estava escondida. Quebrar a linha mostra todos os controles. */
+@media (max-width: 720px) {
+    .filter-chips-scroll {
+        flex-wrap: wrap;
+        overflow: visible;
+    }
+
+    .icon-btn,
+    .icon-button {
+        width: 44px;
+        height: 44px;
+    }
+
+    .scope-option {
+        min-height: 40px;
+    }
+}
+
+/* Página longa: o rodapé fixo cobria o parágrafo que estava no fim da tela. */
+body.legal-page .footer-fixed {
+    position: static;
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+body.legal-page .app {
+    padding-bottom: 0;
+}
+
+.missing-page {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    width: min(32rem, 100%);
+    margin: 0 auto;
+    padding: 48px 24px;
+    gap: 16px;
+}
+
+.missing-page h1 {
+    margin: 0;
+    font-size: clamp(2rem, 6vw, 3rem);
+    line-height: 1.05;
+    text-transform: uppercase;
+}
+
+.missing-page p {
+    margin: 0;
+    max-width: 36ch;
+    color: var(--ink-2);
+    font-size: 1.05rem;
+    line-height: 1.5;
+}
+
+.missing-page .hub-button {
+    width: auto;
+    align-self: flex-start;
+    margin-top: 8px;
+    padding: 0 18px;
+    text-decoration: none;
 }

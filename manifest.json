@@ -4,8 +4,8 @@
   "description": "Agregador de vagas de emprego no Brasil",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#f9f9ff",
-  "theme_color": "#f9f9ff",
+  "background_color": "#f2f2f3",
+  "theme_color": "#f2f2f3",
   "lang": "pt-BR",
   "icons": [
     {
@@ -35,5 +35,5 @@
   ],
   "id": "/",
   "scope": "/",
-  "orientation": "portrait-primary"
+  "orientation": "any"
 }
