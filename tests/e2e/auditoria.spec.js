@@ -165,5 +165,27 @@ test('página inexistente avisa e não pede indexação', async ({ page }) => {
     expect(resposta.ok()).toBeTruthy();
     await expect(page.locator('h1')).toHaveText('Página não encontrada');
     await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
-    await expect(page.locator('a[href="/"]')).toBeVisible();
+    await expect(page.getByRole('link', { name: 'Voltar ao início' })).toBeVisible();
+});
+
+test('a lista não mostra data vazia, não cobre o cartão com aviso e cabe os filtros', async ({ page }) => {
+    await servirVaga(page);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto('/#vagas');
+    await expect(page.locator('.job-card').first()).toBeVisible({ timeout: 20000 });
+    await expect(page.locator('.brand-meta-update')).toBeHidden();
+    await page.waitForTimeout(600);
+    await expect(page.locator('.theme-toast.visible')).toHaveCount(0);
+
+    const cortados = await page.evaluate(() => {
+        const largura = document.documentElement.clientWidth;
+        return [...document.querySelectorAll('.filter-chips-scroll .filter-chip')]
+            .filter((chip) => {
+                const caixa = chip.getBoundingClientRect();
+                return caixa.width > 0 && (caixa.left < -1 || caixa.right > largura + 1);
+            })
+            .map((chip) => chip.innerText.trim());
+    });
+    expect(cortados).toEqual([]);
+    expect(await contrasteDo(page, '.top-product-tab.active')).toBeGreaterThanOrEqual(4.5);
 });

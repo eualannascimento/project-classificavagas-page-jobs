@@ -1907,9 +1907,7 @@
                 filterManager.apply();
                 if (typeof visitedFilter !== 'undefined') visitedFilter.updateCount();
 
-                if (wasPartial) {
-                    utils.showToast('Catálogo completo atualizado', 'theme-toast', 2500);
-                } else {
+                if (!wasPartial) {
                     await _setProgress(95, 'Renderizando...');
                     setSplashProgress(100, 'Pronto!');
                     this.showApp();
@@ -1957,33 +1955,27 @@
             });
         },
 
+        showLastUpdate(lastMod) {
+            if (!lastMod || !elements.lastUpdate) return;
+            const date = new Date(lastMod);
+            if (Number.isNaN(date.getTime())) return;
+            elements.lastUpdate.textContent = new Intl.DateTimeFormat('pt-BR', {
+                timeZone: 'America/Sao_Paulo',
+                day: '2-digit',
+                month: '2-digit',
+                year: 'numeric',
+                hour: '2-digit',
+                minute: '2-digit'
+            }).format(date);
+            elements.lastUpdate.closest('.brand-meta-update')?.classList.remove('hidden');
+        },
+
         updateLastModifiedFromHeader(lastMod) {
-            if (lastMod) {
-                const date = new Date(lastMod);
-                elements.lastUpdate.textContent = new Intl.DateTimeFormat('pt-BR', {
-                    timeZone: 'America/Sao_Paulo',
-                    day: '2-digit',
-                    month: '2-digit',
-                    year: 'numeric',
-                    hour: '2-digit',
-                    minute: '2-digit'
-                }).format(date);
-            }
+            this.showLastUpdate(lastMod);
         },
 
         updateLastModified(response) {
-            const lastMod = response.headers.get('last-modified');
-            if (lastMod) {
-                const date = new Date(lastMod);
-                elements.lastUpdate.textContent = new Intl.DateTimeFormat('pt-BR', {
-                    timeZone: 'America/Sao_Paulo',
-                    day: '2-digit',
-                    month: '2-digit',
-                    year: 'numeric',
-                    hour: '2-digit',
-                    minute: '2-digit'
-                }).format(date);
-            }
+            this.showLastUpdate(response.headers.get('last-modified'));
         },
 
         showApp() {
