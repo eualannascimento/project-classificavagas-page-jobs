@@ -1,5 +1,9 @@
 import { test, expect } from '@playwright/test';
 
+// Sem isto o service worker busca o JSON por fora do mock e o teste
+// passa no vazio: não há cartão, logo também não há markup injetado.
+test.use({ serviceWorkers: 'block' });
+
 const PAYLOADS = {
     img: '<img src=x onerror="window.__xss=1">',
     script: '"><script>window.__xss=1<\/script>',
@@ -15,8 +19,7 @@ test('vaga com payload nao vira markup vivo', async ({ page }) => {
     let dialogAberto = false;
     page.on('dialog', async (d) => { dialogAberto = true; await d.dismiss(); });
 
-    await page.route('**/assets/data/json/recent_jobs.json', async (route) => {
-        const vaga = {
+    const vaga = {
             title: PAYLOADS.img,
             company: PAYLOADS.script,
             location: PAYLOADS.svg,
@@ -38,13 +41,21 @@ test('vaga com payload nao vira markup vivo', async ({ page }) => {
             'affirmative?': '02 - Não',
             'temporary?': '02 - Não',
             'remote?': '01 - Sim'
-        };
-        await route.fulfill({ contentType: 'application/json', body: JSON.stringify([vaga]) });
+    };
+    const corpo = JSON.stringify([vaga]);
+    await page.route(/\/assets\/data\/json\//, async (route) => {
+        const url = route.request().url();
+        if (url.includes('catalog_manifest') || url.endsWith('.gz')) {
+            await route.abort();
+            return;
+        }
+        await route.fulfill({ contentType: 'application/json', body: corpo });
     });
 
     await page.goto('/#vagas');
     await expect(page.locator('#splash')).toBeHidden({ timeout: 90000 });
-    await page.waitForTimeout(500);
+    await expect(page.locator('.job-card').first()).toBeVisible();
+    await expect(page.locator('#jobsGrid')).toContainText('<img');
 
     const resultado = await page.evaluate(() => ({
         flag: !!window.__xss,

@@ -1,14 +1,39 @@
 (() => {
     'use strict';
 
+    // Parametros que a lista entende. Um link compartilhado leva filtro,
+    // ordenacao ou abrangencia sem o texto da busca e sem #vagas: tratar so
+    // `q` abria a home e escondia o resultado.
+    const CATALOG_PARAMS = ['q', 'qf', 'dp', 'idf', 'idt', 'pdp', 'pdf', 'pdt', 'v', 'sort', 'escopo'];
+
     const isJobsRoute = () => {
+        if (window.location.hash === '#vagas') return true;
         const params = new URLSearchParams(window.location.search);
-        return window.location.hash === '#vagas' || params.has('q');
+        if (CATALOG_PARAMS.some((key) => params.has(key))) return true;
+        for (const key of params.keys()) {
+            if (key.startsWith('f_')) return true;
+        }
+        return false;
+    };
+
+    // A home força a paleta clara. A barra do navegador tem de seguir o fundo
+    // que a pessoa vê, não o tema guardado para a tela de vagas.
+    const syncThemeColor = (route) => {
+        const meta = document.querySelector('meta[name="theme-color"]');
+        const cores = window.cvThemeInit?.THEME_META;
+        if (!meta || !cores) return;
+        if (route === 'home') {
+            meta.setAttribute('content', cores.light);
+            return;
+        }
+        const theme = document.documentElement.getAttribute('data-theme') || 'light';
+        meta.setAttribute('content', cores[theme] || cores.light);
     };
 
     const applyRoute = () => {
         const route = isJobsRoute() ? 'vagas' : 'home';
         document.documentElement.dataset.route = route;
+        syncThemeColor(route);
 
         if (document.body) {
             const isHome = route === 'home';

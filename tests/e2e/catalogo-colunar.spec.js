@@ -84,8 +84,7 @@ test.describe('catalogo agrupado por campo', () => {
         });
 
         // `escopo=all`: o seletor abre no Brasil e aqui o alvo e o catalogo inteiro.
-        await page.goto('/?escopo=all');
-        await page.getByRole('link', { name: /Ver vagas/i }).click();
+        await page.goto('/?escopo=all#vagas');
         await expect(page.locator('#splash')).toBeHidden({ timeout: 90000 });
         await expect(page.locator('.job-card').first()).toBeVisible({ timeout: 30000 });
         await page.waitForTimeout(2000);
@@ -107,8 +106,7 @@ test.describe('catalogo agrupado por campo', () => {
 
     test('a lista reidrata as vagas com os campos certos', async ({ page }) => {
         // `escopo=all`: o seletor abre no Brasil e aqui o alvo e o catalogo inteiro.
-        await page.goto('/?escopo=all');
-        await page.getByRole('link', { name: /Ver vagas/i }).click();
+        await page.goto('/?escopo=all#vagas');
         await expect(page.locator('#splash')).toBeHidden({ timeout: 90000 });
         await expect(page.locator('.job-card').first()).toBeVisible({ timeout: 30000 });
 

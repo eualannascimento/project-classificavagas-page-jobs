@@ -19,7 +19,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PAGINAS = ("index.html", "privacidade.html", "termos.html")
+PAGINAS = ("index.html", "privacidade.html", "termos.html", "404.html")
 JS_DIR = ROOT / "assets" / "js"
 
 ATRIBUTO_STYLE = re.compile(r'\sstyle="[^"]*"')
