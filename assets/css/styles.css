@@ -1227,7 +1227,10 @@ input { font: inherit; border: none; outline: none; background: none; color: inh
 .main-content {
     flex: 1;
     padding: 8px var(--shell-pad);
-    padding-bottom: calc(80px + var(--safe-bottom));
+    /* O aviso de privacidade e fixo. A altura medida em privacy-notice.js
+       entra aqui para o ultimo cartao rolar para cima dele, em vez de ficar
+       coberto. */
+    padding-bottom: calc(80px + var(--safe-bottom) + var(--privacy-notice-offset, 0px));
     max-width: calc(1240px + var(--shell-pad) * 2);
     margin: 0 auto; width: 100%;
 }
@@ -1250,7 +1253,7 @@ input { font: inherit; border: none; outline: none; background: none; color: inh
     background: var(--bg-elevated);
     border: 1px solid var(--rule);
     border-radius: var(--radius-lg);
-    overflow: hidden; position: relative; cursor: default;
+    overflow: hidden; position: relative; cursor: pointer;
     transition: border-color 0.25s var(--ease), box-shadow 0.25s var(--ease), transform 0.25s var(--ease);
 }
 
@@ -1267,6 +1270,13 @@ input { font: inherit; border: none; outline: none; background: none; color: inh
 .job-compact-content {
     position: relative;
     z-index: 1;
+    /* O clique no miolo do cartao atravessa ate o link esticado, que abre a
+       vaga. Etiqueta e titulo continuam recebendo o clique. */
+    pointer-events: none;
+}
+.job-tag-clickable,
+.job-card-title-link {
+    pointer-events: auto;
 }
 .job-tag-clickable {
     position: relative;
@@ -3648,7 +3658,17 @@ body.chrome-scrolled .app-chrome {
     }
 
     .main-content {
-        padding-bottom: calc(80px + var(--safe-bottom));
+        padding-bottom: calc(80px + var(--safe-bottom) + var(--privacy-notice-offset, 0px));
+    }
+
+    .filter-chips-scroll {
+        flex-wrap: wrap;
+        overflow-x: visible;
+        row-gap: 8px;
+    }
+
+    .filter-chip {
+        flex-shrink: 0;
     }
 
     .app { padding-bottom: 0; }
